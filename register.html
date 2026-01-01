@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+:root{
+  --primary-color: #335230;
+  --background-color: #FFFAE6;
+  --text1-color: #354E2A;
+  --text2-color: #FEFBE8;
+  --button-color: #FCC977;
+  --discount-color: #F88D27;
+  --footer-color: #FBF5DB;
+  --font3-color: #808080;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--background-color);
+}
+
+/* CARD */
+.container{
+  width:600px;
+  max-width:95%;
+  max-height:700px;
+  background:#fff;
+  border-radius:22px;
+  padding:45px 50px;
+  box-shadow:0 20px 50px rgba(0,0,0,.1);
+  position:relative;
+}
+
+/* BACK TO HOME BUTTON */
+.back-btn{
+  display:inline-block;
+  margin-bottom:15px;
+  text-decoration:none;
+  color:var(--primary-color);
+  font-weight:500;
+  font-size:14px;
+  padding:6px 12px;
+  border-radius:8px;
+  transition:0.3s;
+}
+.back-btn i{
+  margin-right:6px;
+}
+
+
+/* HEADER */
+.container h2{
+  text-align:center;
+  color:var(--primary-color);
+  margin-bottom:8px;
+}
+.container p{
+  text-align:center;
+  font-size:14px;
+  color:var(--font3-color);
+  margin-bottom:30px;
+}
+
+/* FORM GRID */
+.form-grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:24px 30px;
+}
+
+.input-group{
+  position:relative;
+}
+.input-group.full{
+  grid-column:1 / -1;
+}
+.input-group input{
+  width:100%;
+  border:none;
+  border-bottom:1px solid #ddd;
+  padding:12px 0;
+  font-size:15px;
+  outline:none;
+  color:var(--text1-color);
+  background:transparent;
+}
+.input-group i{
+  position:absolute;
+  right:0;
+  top:50%;
+  transform:translateY(-50%);
+  cursor:pointer;
+  color:var(--font3-color);
+}
+
+/* TERMS */
+.terms{
+  display:flex;
+  align-items:center;
+  font-size:13px;
+  color:var(--font3-color);
+  margin:22px 0;
+}
+.terms input{margin-right:8px;}
+.terms a{
+  color:var(--primary-color);
+  text-decoration:none;
+}
+
+/* BUTTON */
+.btn{
+  width:40%;
+  padding:10px;
+  border:none;
+  border-radius:30px;
+  background:var(--button-color);
+  color:var(--primary-color);
+  font-size:17px;
+  font-weight:600;
+  cursor:pointer;
+  justify-content: center;
+  display:block;
+  margin: 0 auto;
+}
+
+/* MESSAGE */
+.message{
+  margin-bottom:18px;
+  font-size:14px;
+}
+.message.error{color:var(--discount-color);}
+.message.success{color:var(--primary-color);}
+
+/* SOCIALS */
+.divider{
+  text-align:center;
+  margin:28px 0;
+  color:var(--font3-color);
+  font-size:13px;
+}
+.socials{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+}
+.socials span{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:1px solid #ddd;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  color:var(--primary-color);
+  transition:.3s;
+}
+.socials span:hover{
+  background:var(--primary-color);
+  color:#fff;
+  border-color:var(--primary-color);
+}
+
+.signin{
+  text-align:center;
+  margin-top:26px;
+  font-size:14px;
+  color:var(--font3-color);
+}
+.signin a{
+  color:var(--primary-color);
+  text-decoration:none;
+  font-weight:500;
+}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+  .container{padding:20px 30px;}
+  .form-grid{grid-template-columns:1fr;}
+}
+/* Dark Mode Logic */
+body.dark-mode {
+    --background-color: #121212;
+}
+body.dark-mode .container {
+    background-color: #1e1e1e;
+}
+body.dark-mode h2,
+body.dark-mode .back-btn,
+body.dark-mode .terms a,
+body.dark-mode .signin a,
+body.dark-mode .socials span,
+body.dark-mode .message.success {
+    color: #8bc34a;
+}
+body.dark-mode .input-group input {
+    color: #e0e0e0;
+}
+body.dark-mode .socials span:hover {
+    background: #8bc34a;
+    border-color: #8bc34a;
+    color: #121212;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <a href="index.html" class="back-btn">
+      <i class="fa-solid fa-arrow-left"></i> Back to Home
+  </a>
+
+  <h2>Create Account</h2>
+  <p>Join us and start your journey</p>
+
+  <div id="msg" class="message"></div>
+
+  <form id="signupForm">
+
+    <div class="form-grid">
+      <div class="input-group">
+        <input type="text" placeholder="Full Name" id="fullName">
+      </div>
+
+      <div class="input-group">
+        <input type="email" placeholder="Email Address" id="email">
+      </div>
+
+      <div class="input-group">
+        <input type="password" id="password" placeholder="Password">
+        <i class="fa-regular fa-eye" id="eye1"
+           onclick="togglePassword('password','eye1')"></i>
+      </div>
+
+      <div class="input-group">
+        <input type="password" id="confirm" placeholder="Confirm Password">
+        <i class="fa-regular fa-eye" id="eye2"
+           onclick="togglePassword('confirm','eye2')"></i>
+      </div>
+    </div>
+
+    <div class="terms">
+      <input type="checkbox" id="terms">
+      <span>I agree to the
+        <a href="#">terms</a> & 
+        <a href="#">privacy policy</a>
+      </span>
+    </div>
+
+    <button type="submit" class="btn">Sign Up</button>
+
+    <div class="divider">Or Sign Up With</div>
+
+    <div class="socials">
+      <span><i class="fab fa-google"></i></span>
+      <span><i class="fab fa-facebook-f"></i></span>
+      <span><i class="fab fa-instagram"></i></span>
+      <span><i class="fab fa-twitter"></i></span>
+      <span><i class="fab fa-linkedin-in"></i></span>
+    </div>
+
+    <div class="signin">
+      Already have an account? <a href="login.html">Login</a>
+    </div>
+
+  </form>
+</div>
+
+<script>
+// Apply Dark Mode Check Immediately
+if(localStorage.getItem('theme') === 'dark'){
+  document.body.classList.add('dark-mode');
+}
+
+const form = document.getElementById("signupForm");
+const inputs = form.querySelectorAll("input");
+const msg = document.getElementById("msg");
+
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const fullName = document.getElementById("fullName").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const confirm = document.getElementById("confirm").value;
+
+  msg.className = "message";
+  msg.innerHTML = "";
+
+  // Check empty fields
+  if(!fullName || !email || !password || !confirm){
+    return showError("Please fill in all fields.");
+  }
+
+  // Strong password regex
+  const strongPassword =
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#])[A-Za-z\d@$!%*?&#]{8,}$/;
+
+  if(!strongPassword.test(password)){
+    return showError(
+      "Password must contain uppercase, lowercase, number, special character and be at least 8 characters."
+    );
+  }
+
+  if(password !== confirm){
+    return showError("Passwords do not match.");
+  }
+
+  if(!document.getElementById("terms").checked){
+    return showError("You must accept the Terms & Conditions.");
+  }
+
+  // SUCCESS: Save to Local Storage
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+  users.push({ fullName, email, password });
+  localStorage.setItem("users", JSON.stringify(users));
+
+  msg.classList.add("success");
+  msg.innerHTML = "Account created successfully!";
+  form.reset();
+});
+
+function showError(text){
+  msg.classList.add("error");
+  msg.innerHTML = text;
+}
+
+// Clear error message on input
+inputs.forEach(input=>{
+  input.addEventListener("input", ()=>{
+    if(!msg.classList.contains("success")){
+      msg.innerHTML="";
+      msg.className="message";
+    }
+  });
+});
+
+// Toggle password visibility
+function togglePassword(inputId, eyeId){
+  const input = document.getElementById(inputId);
+  const eye = document.getElementById(eyeId);
+
+  if(input.type === "password"){
+    input.type = "text";
+    eye.classList.replace("fa-eye","fa-eye-slash");
+  }else{
+    input.type = "password";
+    eye.classList.replace("fa-eye-slash","fa-eye");
+  }
+}
+</script>
+
+</body>
+</html>
